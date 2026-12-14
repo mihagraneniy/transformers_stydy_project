@@ -1,0 +1,32 @@
+=== Сравнение моделей ===
+
+Датасет: /content/train_tweet.csv, тест: 6393 твитов (test_size=0.2, stratify, random_state=42)
+Классы: {0: 'normal', 1: 'racist/sexist'}
+
+Fine-tuned Model: distilbert-base-uncased, дообучена в Дне 5 (fine_tuned_model)
+  F1 (macro): 0.8718
+  Accuracy: 0.9673
+               precision    recall  f1-score   support
+
+       normal     0.9807    0.9842    0.9825      5945
+racist/sexist     0.7799    0.7433    0.7611       448
+
+     accuracy                         0.9673      6393
+    macro avg     0.8803    0.8637    0.8718      6393
+ weighted avg     0.9666    0.9673    0.9669      6393
+
+Baseline Model: CLS-эмбеддинги distilbert-base-uncased (без дообучения) + Logistic Regression
+  F1 (macro): 0.7976
+  Accuracy: 0.9548
+               precision    recall  f1-score   support
+
+       normal     0.9650    0.9872    0.9760      5945
+racist/sexist     0.7556    0.5246    0.6192       448
+
+     accuracy                         0.9548      6393
+    macro avg     0.8603    0.7559    0.7976      6393
+ weighted avg     0.9503    0.9548    0.9510      6393
+
+Разница macro F1: +0.0742
+Разница accuracy: +0.0125
+Улучшение: 9.30%

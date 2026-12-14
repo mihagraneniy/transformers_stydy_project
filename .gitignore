@@ -93,3 +93,5 @@ dist/
 # ==============================
 *.npy
 fine_tuned_model/
+*.zip
+day*/train_tweet.csv
