@@ -87,3 +87,9 @@ dist/
 # *.pth
 # *.bin
 # *.safetensors
+
+# ==============================
+# Large artifacts of this project (GitHub limit: 100 MB per file)
+# ==============================
+*.npy
+fine_tuned_model/
