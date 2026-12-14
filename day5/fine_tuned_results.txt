@@ -1,0 +1,18 @@
+=== Fine-tuned model ===
+
+Базовая модель: distilbert-base-uncased
+Датасет: /content/train_tweet.csv
+Train size: 25569
+Validation size: 6393
+Split: test_size=0.2, stratify=label, random_state=42
+Эпох: 3
+Параметры: AdamW lr=2e-05, batch_size=16, max_length=128, device=cuda
+
+По эпохам:
+  epoch 1: train_loss=0.1247, val_acc=0.9673, val_f1=0.8742
+  epoch 2: train_loss=0.0623, val_acc=0.9723, val_f1=0.8871
+  epoch 3: train_loss=0.0250, val_acc=0.9673, val_f1=0.8718
+
+Final Validation F1: 0.8718
+Final Validation Accuracy: 0.9673
+Best Validation F1: 0.8871 (epoch 2)
