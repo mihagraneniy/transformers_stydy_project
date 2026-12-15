@@ -1,0 +1,58 @@
+=== АНАЛИЗ ОШИБОК ===
+
+Модель: fine-tuned distilbert-base-uncased (День 5)
+Классы: {0: 'normal', 1: 'racist/sexist'}, положительный класс для FP/FN: 1
+Тестовая выборка: 6393
+
+Всего ошибок: 209
+False Positives: 94
+False Negatives: 115
+
+Средняя длина ошибочных текстов: 87
+Средняя длина всех текстов: 85
+
+=== ПРИМЕРЫ FALSE POSITIVES ===
+
+Текст:  @user the whole world knows potus is anti-american.   #jihadinamerica 
+Истинный: 0, Предсказан: 1, P(1) = 0.920
+
+Текст: "yapping" is right...  # idiot #trump
+Истинный: 0, Предсказан: 1, P(1) = 0.984
+
+Текст: @user @user @user rightly so! gop hates trump more than obama  
+Истинный: 0, Предсказан: 1, P(1) = 0.971
+
+Текст: mr king is saying he didn't do that you #whinnylittlebitch &amp; @user claims you don't fairly pay your workers   
+Истинный: 0, Предсказан: 1, P(1) = 0.598
+
+Текст: let us know what you think! 
+Истинный: 0, Предсказан: 1, P(1) = 0.707
+
+
+=== ПРИМЕРЫ FALSE NEGATIVES ===
+
+Текст: the immature @user is just trying to make a fool of @user   #xenophobe #immature #moron 
+Истинный: 1, Предсказан: 0, P(1) = 0.146
+
+Текст:  porn vids web free sex 
+Истинный: 1, Предсказан: 0, P(1) = 0.295
+
+Текст: .@user my gf used uber without forcing language preferences so you are reading my data and making  #ux choices
+Истинный: 1, Предсказан: 0, P(1) = 0.001
+
+Текст: bout to spend new year's eve playing  the game lol 
+Истинный: 1, Предсказан: 0, P(1) = 0.337
+
+Текст:  trump #corruptgop @user @user history can not be erased with your money and powerâ¦ 
+Истинный: 1, Предсказан: 0, P(1) = 0.351
+
+
+=== НАБЛЮДЕНИЯ ===
+1. False Negative (115) встречаются чаще, чем False Positive (94): модель пропускает 25.7% оскорбительных твитов и ошибается лишь на 1.6% обычных.
+2. FP: модель реагирует на «острую» лексику и хэштеги про расу, пол и политику (racist, bigot, #misogyny, #klanservative, #jihadinamerica, trump) и помечает твиты, которые критикуют расизм или просто грубы. Слова racis/sexis встречаются в 9.6% FP против 1.0% всех твитов.
+3. FN: во многих оскорбительных твитах нет явных оскорбительных слов — ключевое слово вырезано из текста («there's never any room for  in a school board», «you are the  one»), либо сексизм выражен косвенно («men who find breast feeding repulsive»).
+4. В FN в среднем 0.9 хэштега против 2.4 у всех твитов: модель сильно опирается на хэштеги и без них хуже находит класс 1.
+5. Часть ошибок похожа на шум разметки: твиты «bout to spend new year's eve playing the game lol» и «my gf used uber without forcing language preferences…» размечены как оскорбительные, хотя явных признаков этого нет.
+6. Связь с длиной слабая: средняя длина ошибочных текстов 87 символов против 85 у всех; чаще всего модель ошибается на самых длинных твитах (4.6%) и самых коротких (3.5%).
+7. По сравнению с baseline fine-tuning исправил 162 его ошибки и добавил 82 новые; 127 твитов трудны для обеих моделей.
+8. Что попробовать: веса классов или более низкий порог для класса 1 (меньше FN), очистку текста (&amp;, испорченная кодировка), остановку на 2-й эпохе, модель, предобученную на твитах (например, BERTweet), и проверку разметки.

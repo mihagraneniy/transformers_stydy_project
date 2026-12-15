@@ -95,3 +95,7 @@ dist/
 fine_tuned_model/
 *.zip
 day*/train_tweet.csv
+
+# Copies for uploading to Colab (originals live in day6/ and the repo root)
+day7/test_predictions.csv
+day7/README.md
